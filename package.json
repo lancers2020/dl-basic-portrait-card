@@ -1,0 +1,44 @@
+{
+  "name": "dl-basic-card",
+  "version": "1.0.5",
+  "description": "A simple basic card component for web apps",
+  "author": "lancers1371",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.umd.js",
+  "module": "dist/index.es.js",
+  "style": "dist/dl-basic-card.css",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.es.js",
+      "require": "./dist/index.umd.js",
+      "default": "./dist/index.es.js"
+    },
+    "./dist/dl-basic-card.css": "./dist/dl-basic-card.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.0",
+    "prop-types": "^15.8.1"
+  },
+  "devDependencies": {
+    "vite": "^7.1.12"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "card",
+    "component"
+  ]
+}

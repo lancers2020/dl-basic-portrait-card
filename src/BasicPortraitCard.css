@@ -1,0 +1,98 @@
+/* Minimal / professional BasicPortraitCard styles */
+:root {
+  --bp-bg: #ffffff;
+  --bp-radius: 10px;
+  --bp-shadow: 0 8px 24px rgba(15,23,42,0.06);
+  --bp-accent: #0b6cff; /* professional blue; overridable */
+  --bp-text: #0f172a;
+  --bp-muted: #6b7280;
+}
+
+.bp-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--bp-bg);
+  border-radius: var(--bp-radius);
+  box-shadow: var(--bp-shadow);
+  padding: 1rem;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+  border: 1px solid rgba(15,23,42,0.04);
+  color: var(--bp-text);
+}
+
+.bp-card:hover {
+  box-shadow: 0 12px 34px rgba(15,23,42,0.08);
+}
+
+.bp-card.bp-layout-horizontal .bp-card-inner {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bp-card.bp-layout-vertical .bp-card-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.bp-avatar {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,250,0.9));
+  border: 1px solid rgba(15,23,42,0.06);
+}
+.bp-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+.bp-avatar div { font-weight:600; color:var(--bp-text); width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+
+.bp-main { padding: 0; }
+.bp-top { display:flex; gap:1rem; align-items:center; }
+.bp-identity { display:flex; flex:1; align-items:center; }
+.bp-header { display:flex; gap:0.5rem; align-items:baseline; justify-content:space-between; width:100%; }
+.bp-name { font-weight:600; font-size:1rem; color:var(--bp-text); }
+.bp-role { font-size:0.85rem; color:var(--bp-muted); }
+.bp-badge { background: var(--bp-accent); color:white; padding:0.18rem 0.5rem; border-radius:6px; font-weight:600; font-size:0.72rem; }
+
+.bp-content { margin-top:0.5rem; font-size:0.95rem; color:var(--bp-text); line-height:1.4; }
+.bp-variant-testimonial .bp-content { font-style:normal; color:var(--bp-muted); padding:0; }
+
+.bp-actions { margin-top:0.6rem; display:flex; gap:0.5rem; justify-content:flex-start; flex-wrap:wrap; }
+.bp-btn { appearance:none; border:0; padding:0.45rem 0.75rem; border-radius:8px; font-weight:600; cursor:pointer; transition: background 140ms, transform 120ms; }
+.bp-btn-primary { background: var(--bp-accent); color:white; }
+.bp-btn-ghost { background: transparent; border:1px solid rgba(15,23,42,0.06); color:var(--bp-text); }
+.bp-btn:hover { transform: translateY(-2px); }
+
+.bp-size-sm { max-width: 420px; padding:0.75rem; }
+.bp-size-md { max-width: 640px; padding:1rem; }
+.bp-size-lg { max-width: 900px; padding:1.1rem; }
+
+/* animations: minimal and subtle */
+@keyframes bp-pop { from { transform: translateY(6px) scale(.998); opacity:0 } to { transform: translateY(0) scale(1); opacity:1 } }
+@keyframes bp-fade { from { opacity:0; transform: translateY(6px) } to { opacity:1; transform: translateY(0) } }
+
+.bp-anim-pop { animation: bp-pop 260ms cubic-bezier(.2,.9,.3,1) both; }
+.bp-anim-fade { animation: bp-fade 260ms ease both; }
+
+/* remove float-style animations to keep UI static/professional */
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-card, .bp-anim-pop, .bp-anim-fade { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 640px) {
+  .bp-card { padding: 0.75rem; }
+  .bp-avatar { width:52px; height:52px; border-radius:8px; }
+  .bp-name { font-size:0.97rem }
+}
+
+/* small chip similar to MUI Chip */
+.bp-chip { display:inline-flex; align-items:center; gap:0.5rem; padding:0.18rem 0.5rem; font-size:0.78rem; border-radius:999px; background:#f3f4f6; color:var(--bp-text); border:1px solid rgba(15,23,42,0.04); }
+.bp-chip.secondary { background: #f9fafb; border-style: dashed; color:var(--bp-muted); }
+
